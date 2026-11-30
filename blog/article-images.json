@@ -1,10 +1,10 @@
 {
-  "slug": "disque-live-albums-concert-vinyle",
+  "slug": "offrir-vinyle-noel-guide-cadeau",
   "images": [
-    { "name": "hero",  "query": "concert crowd stage lights live music audience" },
-    { "name": "fig-1", "query": "sound engineer mixing console live concert" },
-    { "name": "fig-2", "query": "singer microphone stage spotlight live performance" },
-    { "name": "fig-3", "query": "hand drum percussionist night outdoor festival" },
-    { "name": "fig-4", "query": "double vinyl album gatefold sleeve turntable" }
+    { "name": "hero",  "query": "vinyl record wrapped christmas gift turntable" },
+    { "name": "fig-1", "query": "person browsing vinyl records crate record store" },
+    { "name": "fig-2", "query": "stack of colorful vinyl album covers" },
+    { "name": "fig-3", "query": "hand holding vinyl record out of sleeve inspecting" },
+    { "name": "fig-4", "query": "cardboard package parcel shipping box christmas" }
   ]
 }
