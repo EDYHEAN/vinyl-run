@@ -608,6 +608,19 @@
 }
 .article-body ul li strong { color: var(--ink); display: block; margin-bottom: 0.2rem; }
 
+/* FAQ en fin d'article (questions en h3, doublées d'un JSON-LD FAQPage) */
+.article-body .article-faq h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 2rem 0 .6rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  line-height: 1.35;
+}
+.article-body .article-faq h3 + p { margin-top: 0; }
+
 .article-body .article-cta {
   margin-top: 3rem;
   padding: 2.5rem;
