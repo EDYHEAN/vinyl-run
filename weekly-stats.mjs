@@ -5,7 +5,7 @@
 //   - Google Search Console (compte de service, en lecture seule) : 28 j jour par jour, requêtes et pages de la
 //     semaine et de la semaine d'avant, pays ;
 //   - Bing Webmaster : trafic jour par jour, top requêtes et pages, crawl ;
-//   - Discogs : taille de l'inventaire et annonces mises en ligne sur 7 jours (API publique).
+//   - Discogs : taille de l'inventaire et annonces mises en ligne sur 7 jours (proxy /api/discogs du site).
 // Chaque bloc est indépendant : une source en panne donne { error } sans casser le relevé.
 // Le dépôt est PUBLIC : que des comptes, jamais d'email, de nom de client ni de chiffre d'affaires.
 // Lancé par .github/workflows/weekly-stats.yml (dimanche soir). Secrets : NOTIFY_SECRET, GSC_SERVICE_ACCOUNT, BING_API_KEY.
@@ -18,7 +18,6 @@ import path from 'node:path';
 const SITE = 'https://www.vinyl-run.com';
 const GSC_SITE = 'sc-domain:vinyl-run.com';
 const BING_SITE = 'https://vinyl-run.com/';
-const SELLER = 'Vinylrun974';
 const day = (d) => d.toISOString().slice(0, 10);
 const ago = (n) => new Date(Date.now() - n * 864e5);
 const today = day(new Date());
@@ -152,12 +151,14 @@ async function bing() {
 // ---- Discogs (inventaire public de la boutique)
 
 async function discogs() {
+  // Via le proxy /api/discogs (token DISCOGS_TOKEN côté Vercel) : depuis début décembre 2026, l'inventaire
+  // anonyme de l'API Discogs répond 401. Le proxy trie déjà par date de mise en vente (listed desc).
   const headers = { 'User-Agent': 'VinylRunReport/1.0' };
   const since = ago(7);
   let total = null;
   let listedWeek = 0;
   for (let page = 1; page <= 5; page++) {
-    const j = await getJson(`https://api.discogs.com/users/${SELLER}/inventory?per_page=100&page=${page}&sort=listed&sort_order=desc`, { headers });
+    const j = await getJson(`${SITE}/api/discogs?type=inventory&per_page=100&page=${page}`, { headers });
     total ??= j.pagination?.items ?? null;
     const rows = j.listings ?? [];
     const fresh = rows.filter((l) => new Date(l.posted) >= since);
